@@ -106,6 +106,8 @@ def after_file(tag, run, data_dir):
 
 
 def test_vis_model_freq_split(before_file, after_file, beam_file):
+    # TODO: Rewrite with new small files. Consider using something from the
+    # gridding tests.
     pytest.skip("Skipped due to the system needing more memory than it had available.")
     if before_file is None or after_file is None:
         pytest.skip(

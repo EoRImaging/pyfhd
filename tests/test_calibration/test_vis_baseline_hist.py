@@ -83,6 +83,8 @@ def after_file(tag, run, data_dir):
 
 
 def test_vis_baseline_hist(before_file: Path, after_file: Path):
+    # TODO: this test should not require any files. Rewrite with arrays.
+
     """
     Runs the test on `vis_baseline_hist`. It reads in the data in before_file and
     after_file, and then calls `vis_baseline_hist`, checking the outputs match

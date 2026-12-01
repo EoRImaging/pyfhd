@@ -139,6 +139,9 @@ def after_grid_per_baseline(data_dir, number):
 def test_grid_per_baseline(
     before_grid_per_baseline: Path, after_grid_per_baseline: Path
 ):
+    # TODO: Rewrite with new small files. Consider using something from the
+    # gridding tests.
+    # Also consider adding this to the mapfn loopback tests.
     h5_before = load(before_grid_per_baseline)
     expected_box_matrix = load(after_grid_per_baseline)
 

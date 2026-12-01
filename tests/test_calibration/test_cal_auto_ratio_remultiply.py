@@ -96,6 +96,7 @@ def test_cal_auto_ratio_remultiply(before_file, after_file):
     and after_file, and then calls `cal_auto_ratio_remultiply`, checking the
     outputs match expectations
     """
+    # TODO: this test should not require any files. Rewrite with arrays.
     if before_file is None or after_file is None:
         pytest.skip(
             "This test has been skipped, likely because we don't have the "

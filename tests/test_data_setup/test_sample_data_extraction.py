@@ -23,6 +23,8 @@ def obs_id(request):
 
 @pytest.mark.github_actions
 def test_obs_creation(tmp_path, obs_id):
+    # TODO: Clean up weird fixture stuff.
+
     # The obs creation test is more of an integration test, since we will be
     # using the extract_header, create_params, and create_layout to create the
     # obs dictionary.

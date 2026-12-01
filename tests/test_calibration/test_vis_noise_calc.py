@@ -74,6 +74,7 @@ def after_file(tag, run, data_dir):
 
 
 def test_points_zenith_and_offzenith(before_file, after_file):
+    # TODO: this test needs new small files with a handful of antennas.
     """Runs the test on `vis_noise_calc`. It reads in the data in `data_loc`,
     and then calls `vis_noise_calc`, checking the outputs match expectations"""
 

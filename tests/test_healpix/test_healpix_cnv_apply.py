@@ -110,6 +110,7 @@ def after_file(tag, run, array_type, data_dir, request):
 
 
 def test_healpix_cnv_apply(before_file, after_file, request):
+    # TODO: This should not require files, it should just use arrays & dicts
     if before_file is None or after_file is None:
         pytest.skip(
             "This test has been skipped, likely because we don't have the "

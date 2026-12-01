@@ -111,6 +111,10 @@ def after_degridding(data_dir: Path, number: int, request: pytest.FixtureRequest
 def test_visibility_degrid(
     before_degridding: Path, after_degridding: Path, request: pytest.FixtureRequest
 ):
+    # TODO: figure out how to test this with new small files. Need a new psf
+    # structure and short baselines (to limit the uv plane size)
+    # Consider whether we need the one below (which doesn't have high accuracy
+    # because the psfs don't match exactly).
     h5_before = load(before_degridding)
     vis_expected = load(after_degridding)
 

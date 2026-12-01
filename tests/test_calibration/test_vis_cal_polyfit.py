@@ -196,6 +196,7 @@ def after_file(tag, run, data_dir):
 
 @pytest.mark.github_actions
 def test_vis_cal_polyfit(before_file, after_file):
+    # TODO: this test needs new small files with a handful of antennas.
     """Runs the test on `vis_cal_polyfit`. It reads in the data in before_file and
     after_file, and then calls `vis_cal_polyfit`, checking the outputs match
     expectations"""

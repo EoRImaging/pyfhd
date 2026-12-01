@@ -150,6 +150,7 @@ def test_simple_2d_region_grow():
 
 
 def test_fhd_region_grow(before_file, after_file):
+    # TODO: rewrite using the small test files developed for the related tests
     if before_file is None or after_file is None:
         pytest.skip(
             "This test has been skipped, likely because we don't have the "

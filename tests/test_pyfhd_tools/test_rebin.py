@@ -16,6 +16,9 @@ def small_data_dir():
     )
 
 
+# TODO: Create the needed arrays in memory, not from files!!
+
+
 @pytest.fixture
 def large_data_dir():
     # This assumes you have used the splitter.py and have done a general format

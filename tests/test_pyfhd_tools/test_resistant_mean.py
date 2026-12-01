@@ -26,6 +26,9 @@ def run(request):
     return request.param
 
 
+# TODO: Create the needed arrays in memory, not from files!!
+
+
 # Last 3 are due to resistant_mean calculating in single precision in IDL unless
 # double keyword is used
 skip_tests = [

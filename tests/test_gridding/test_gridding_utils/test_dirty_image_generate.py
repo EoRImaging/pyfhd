@@ -74,6 +74,8 @@ def dirty_after(data_dir, number):
 
 
 def test_dirty_image_generate(dirty_before: Path, dirty_after: Path):
+    # TODO: Rewrite with new small files. Consider using something from the
+    # gridding tests.
     h5_before = load(dirty_before)
     h5_after = load(dirty_after)
 

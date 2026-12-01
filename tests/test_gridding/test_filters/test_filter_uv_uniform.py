@@ -73,6 +73,7 @@ def filter_uni_after(data_dir, number):
 
 
 def test_filter_uv_uniform(filter_uni_before: Path, filter_uni_after: Path):
+    # TODO: this test should not require any files. Rewrite with arrays.
     h5_before = load(filter_uni_before)
     h5_after = load(filter_uni_after)
 
@@ -87,6 +88,7 @@ def test_filter_uv_uniform(filter_uni_before: Path, filter_uni_after: Path):
 
 
 def test_filter_uv_uniform_error(filter_uni_before: Path):
+    # TODO: this test should not require any files. Rewrite with arrays.
     h5_before = load(filter_uni_before)
 
     with pytest.raises(

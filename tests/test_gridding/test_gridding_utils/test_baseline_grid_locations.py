@@ -86,6 +86,7 @@ def baseline_after(data_dir, number):
 
 
 def test_baselines(baseline_before: Path, baseline_after: Path):
+    # TODO: Rewrite with new, small files. May need a few variations.
     h5_before = load(baseline_before)
     expected_baseline = load(baseline_after)
 

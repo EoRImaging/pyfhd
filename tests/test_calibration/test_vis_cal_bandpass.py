@@ -126,6 +126,8 @@ def after_file(tag, run, data_dir):
 
 @pytest.mark.github_actions
 def test_vis_cal_bandpass(before_file, after_file):
+    # TODO: this test needs new small files with a handful of antennas.
+
     """Runs the test on `vis_cal_bandpass`. It reads in the data in `data_loc`,
     and then calls `vis_cal_bandpass`, checking the outputs match expectations"""
     if before_file is None or after_file is None:

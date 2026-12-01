@@ -116,6 +116,8 @@ def after_file(tag, run, data_dir, request: pytest.FixtureRequest):
 
 
 def test_points(before_file, after_file):
+    # TODO: this test needs new small files with a handful of antennas. The test
+    # below can be eliminated if this one is well done.
     if before_file is None or after_file is None:
         pytest.skip(
             "This test has been skipped, likely because we don't have the "

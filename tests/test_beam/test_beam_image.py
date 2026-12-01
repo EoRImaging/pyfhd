@@ -95,6 +95,7 @@ def after_file(tag, run, quickview, data_dir):
 
 
 def test_beam_image(before_file, after_file, beam_dir):
+    # TODO: Figure out if this is even covering anything that the test below does not.
     if before_file is None or after_file is None:
         pytest.skip(
             "This test has been skipped, likely because we don't have the "

@@ -95,6 +95,7 @@ def after_file(tag, run, data_dir):
 
 
 def test_model_transfer(before_file, after_file):
+    # TODO: Need new small files for testing. This test is broken anyway.
     h5_before = load(before_file)
     expected_vis_model_arr = load(after_file)
 

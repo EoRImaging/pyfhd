@@ -76,6 +76,8 @@ def after_file(tag, run, data_dir):
 
 
 def test_zenith_offzenith(before_file, after_file):
+    # TODO: this test would be best done with carefully crafted arrays to
+    # validate the expected behavior based on math.
     """Runs the test on `vis_flag`. It reads in the data in `data_loc`,
     and then calls `vis_flag`, checking the outputs match expectations"""
 

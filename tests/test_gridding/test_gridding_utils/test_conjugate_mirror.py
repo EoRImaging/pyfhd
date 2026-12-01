@@ -40,6 +40,7 @@ def conjugate_file(data_dir, number):
 
 
 def test_conjugate_mirror(conjugate_file: Path):
+    # TODO: this test should not require any files. Rewrite with arrays.
     h5 = load(conjugate_file)
     image = conjugate_mirror(h5["input"])
     assert np.array_equal(image, h5["conj_mirror_image"])

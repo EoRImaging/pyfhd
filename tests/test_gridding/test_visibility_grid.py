@@ -214,6 +214,10 @@ def after_gridding(data_dir: Path, number: int, request: pytest.FixtureRequest):
 def test_visibility_grid(
     before_gridding: Path, after_gridding: Path, request: pytest.FixtureRequest
 ):
+    # TODO: figure out how to test this with new small files. Need a new psf
+    # structure and short baselines (to limit the uv plane size)
+    # eliminate the larger test below, ensure that the mapfn loopback tests plus
+    # this one cover the range of things we need to test.
     # This was done here to make it work in GitHub Actions
     if request.node.get_closest_marker("github_actions"):
         data_dir = importlib_resources.files("pyfhd.resources.test_data").joinpath(
@@ -612,6 +616,8 @@ def after_vis_model_freq_gridding(tag, run, data_dir):
 def test_visibility_grid_in_vis_model_freq_split(
     before_vis_model_freq_gridding, after_vis_model_freq_gridding
 ):
+    # TODO: use the mapfn loop-back idea for per frequency gridding by creating
+    # the mapping function for each frequency.
     if before_vis_model_freq_gridding is None or after_vis_model_freq_gridding is None:
         pytest.skip(
             "This test has been skipped, likely because we don't have the "

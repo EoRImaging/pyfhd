@@ -72,6 +72,10 @@ def check_sav_file(path: Path, run: int, pyfhd_config: dict) -> Path:
 
 
 def test_2_pol_obs_creation(tmp_path, obs_id, data_dir, obs_dir):
+    # TODO: This test could be done with a uvfits file in the pyuvdata test data.
+    # It can be combined with the one below with a parametrize over n_pol.
+    # Need to run FHD to get the comparison obs file.
+
     # The obs creation test is more of an integration test, since we will be
     # using the extract_header, create_params, and create_layout to create the
     # obs dictionary.

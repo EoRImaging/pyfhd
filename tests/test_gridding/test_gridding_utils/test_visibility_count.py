@@ -105,6 +105,9 @@ def vis_count_after(data_dir, number):
 
 
 def test_vis_count(vis_count_before: Path, vis_count_after: Path):
+    # TODO: Rewrite with new small files. Consider using something from the
+    # gridding tests.
+
     h5_before = load(vis_count_before)
     h5_after = load(vis_count_after)
     expected_uniform_filter = h5_after["uniform_filter"]

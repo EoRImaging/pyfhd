@@ -14,6 +14,9 @@ def data_dir():
     return Path(env.get("PYFHD_TEST_PATH"), "pyfhd_tools", "l_m_n")
 
 
+# TODO: Create the needed arrays in memory, not from files!!
+
+
 def test_l_m_n_one(data_dir):
     obs, psf = get_data(
         data_dir, "visibility_grid_input_obs.npy", "visibility_grid_input_psf.npy"

@@ -68,6 +68,8 @@ def after_file(data_dir, tag, run):
 
 
 def test_split_vis_weights(before_file, after_file):
+    # TODO: this test might not require any files. Explore rewriting with arrays.
+
     h5_before = load(before_file)
     h5_after = load(after_file)
 

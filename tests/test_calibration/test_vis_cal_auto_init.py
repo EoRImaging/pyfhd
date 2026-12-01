@@ -91,6 +91,8 @@ def after_file(tag, run, data_dir):
 
 
 def test_vis_cal_auto_init(before_file, after_file):
+    # TODO: Rewrite with a small autos file.
+
     """Runs the test on `vis_cal_auto_init`. It reads in the data in before_file &
     after_file and then calls `vis_cal_auto_init`, checking the outputs match
     expectations"""

@@ -90,6 +90,9 @@ def after_file(tag, run, data_dir):
 
 
 def test_vis_cal_auto_fit(before_file, after_file):
+    # TODO: this test is just a smoke test, unless you comment in the plotting.
+    # Remove and write a proper test with a small file of autos.
+
     """Runs the test on `vis_cal_bandpass`. It reads in the data in `data_loc`,
     and then calls `vis_cal_bandpass`, checking the outputs match expectations"""
     if before_file is None or after_file is None:

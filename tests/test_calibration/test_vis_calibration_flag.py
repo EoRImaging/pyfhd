@@ -93,6 +93,9 @@ def after_file(tag, run, data_dir):
 
 @pytest.mark.github_actions
 def test_vis_calibration_flag(before_file, after_file):
+    # TODO: this test would be best done with carefully crafted arrays to
+    # validate the expected behavior based on math.
+
     """Runs the test on `vis_calibration_flag`. It reads in the data in before_file
     and after_file, and then calls `vis_calibration_flag`, checking the outputs
     match expectations"""

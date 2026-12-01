@@ -20,6 +20,7 @@ def uvfits_dir():
 
 
 def test_1061316296(data_dir, uvfits_dir):
+    # TODO: This test could be done with a uvfits file in the pyuvdata test data
     pyfhd_config = np.load(Path(data_dir, "config.npy"), allow_pickle=True).item()
     pyfhd_config["input_path"] = Path(uvfits_dir, "1061316296")
 

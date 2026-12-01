@@ -77,6 +77,7 @@ def after_file(tag, run, data_dir):
 
 
 def test_qu_mixing(before_file, after_file):
+    # TODO: probably needs files? make new ones (or figure out how to do it with arrays)
     """Runs the test on `calibrate_qu_mixing`. It reads in the data in `data_loc`,
     and then calls `calibrate_qu_mixing`, checking the outputs match expectations"""
     if before_file is None or after_file is None:

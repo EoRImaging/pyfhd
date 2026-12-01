@@ -118,6 +118,8 @@ def calc_test_after(data_dir, calc_test):
 
 @pytest.mark.github_actions
 def test_point_offzenith_and_zenith(before_file, after_file):
+    # TODO: this test might not require any files. Explore rewriting with arrays.
+
     if before_file is None or after_file is None:
         pytest.skip(
             "This test has been skipped, likely because we don't have the "
@@ -140,6 +142,7 @@ def test_point_offzenith_and_zenith(before_file, after_file):
 
 @pytest.mark.github_actions
 def test_calc_test_1_and_2(calc_test_before, calc_test_after):
+    # TODO: this test might not require any files. Explore rewriting with arrays.
 
     h5_before = load(calc_test_before)
     expected_gain = load(calc_test_after)

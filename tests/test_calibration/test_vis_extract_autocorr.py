@@ -98,6 +98,7 @@ def after_file(tag, run, data_dir):
 
 
 def test_points_offzenith_zenith_1088716296(before_file, after_file):
+    # TODO: this test needs new small files with a handful of antennas.
     """Runs the test on `vis_extract_autocorr`. It reads in the data in before_file
     and after_file, and then calls `vis_extract_autocorr`, checking the outputs
     match expectations"""

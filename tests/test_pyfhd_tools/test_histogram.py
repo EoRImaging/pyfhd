@@ -23,6 +23,9 @@ def full_data_dir():
     return Path(env.get("PYFHD_TEST_PATH"), "pyfhd_tools", "histogram")
 
 
+# TODO: All these tests should create the needed arrays in memory, not from a file!!
+
+
 @pytest.mark.github_actions
 def test_idl_example(data_dir: Path):
     """

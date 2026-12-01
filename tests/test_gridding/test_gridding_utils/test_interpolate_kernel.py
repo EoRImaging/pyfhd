@@ -84,6 +84,7 @@ def interp_kernel_after(data_dir, number):
 
 @pytest.mark.github_actions
 def test_interpolate_kernel(interp_kernel_before: Path, interp_kernel_after: Path):
+    # TODO: this test should not require any files. Rewrite with arrays.
     h5_before = load(interp_kernel_before)
     expected_kernel = load(interp_kernel_after)
 

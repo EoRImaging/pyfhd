@@ -13,6 +13,10 @@ def data_dir():
     )
 
 
+# TODO: All these tests would be best done with carefully crafted arrays to
+# validate the expected behavior
+
+
 @pytest.mark.github_actions
 def test_array_match_1(data_dir):
     array1, array2, value_match, expected_indices = get_data_items(

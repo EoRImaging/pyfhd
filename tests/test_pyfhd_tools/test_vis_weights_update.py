@@ -28,6 +28,8 @@ def run(request):
 
 skip_tests = []
 
+# TODO: Create the needed arrays & dicts in memory, not from files!!
+
 
 @pytest.fixture()
 def before_file(tag, run, data_dir):
