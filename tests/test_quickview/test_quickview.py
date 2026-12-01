@@ -85,6 +85,8 @@ def before_file(tag, run, data_dir):
 
 
 def test_quickview(before_file, data_dir):
+    # TODO: Need new small files for testing. May be able to use some created for
+    # other tests (e.g. gridding)
     if before_file is None:
         pytest.skip(
             "This test has been skipped, likely because we don't have the "
