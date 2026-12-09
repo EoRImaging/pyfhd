@@ -64,6 +64,8 @@ the new `analytic-beam-yaml` option to configure them.
 files when using a pre-defined set of healpix pixels (i.e. setting `restrict_healpix_inds`)
 if the `nside` calculated based on the other settings did not match the `nside`
 for the pre-defined pixels.
+* Fixed a bug where model cubes with all zeros would be saved to healpix and uvf
+files when there were no model visibilities.
 * Fixed a bug where the uv weights FITS files had all the polarizations saved
 in all the files rather than just the named polarization in each file.
 * Fixed a bug in `filter_uv_uniform` that caused errors if the optional vis_count

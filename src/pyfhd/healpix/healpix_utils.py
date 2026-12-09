@@ -551,13 +551,15 @@ def vis_model_freq_split(
         variance_uv_arr = np.zeros(
             [nf, obs["dimension"], obs["dimension"]], dtype=np.complex128
         )
-        model_uv_arr = np.zeros(
-            [nf, obs["dimension"], obs["dimension"]], dtype=np.complex128
-        )
+        if vis_model_arr is not None:
+            model_uv_arr = np.zeros(
+                [nf, obs["dimension"], obs["dimension"]], dtype=np.complex128
+            )
     dirty_arr = np.zeros([nf, obs["dimension"], obs["dimension"]])
     weights_arr = np.zeros([nf, obs["dimension"], obs["dimension"]])
     variance_arr = np.zeros([nf, obs["dimension"], obs["dimension"]])
-    model_arr = np.zeros([nf, obs["dimension"], obs["dimension"]])
+    if vis_model_arr is not None:
+        model_arr = np.zeros([nf, obs["dimension"], obs["dimension"]])
     vis_n_arr = np.zeros([nf])
     if pyfhd_config["rephase_weights"]:
         rephase_use = phase_shift_uv_image(obs)
@@ -663,8 +665,9 @@ def vis_model_freq_split(
             "dirty_uv": dirty_uv_arr,
             "weights_uv": weights_uv_arr,
             "variance_uv": variance_uv_arr,
-            "model_uv": model_uv_arr,
         }
+        if vis_model is not None:
+            h5_save_dict["model_uv"] = model_uv_arr
         uvf_dir = Path(Path(pyfhd_config["output_dir"], "healpix", "uvf_grid"))
         uvf_dir.mkdir(exist_ok=True, parents=True)
         save(
@@ -706,7 +709,8 @@ def vis_model_freq_split(
         "residual_arr": dirty_arr,
         "weights_arr": weights_arr,
         "variance_arr": variance_arr,
-        "model_arr": model_arr,
     }
+    if vis_model is not None:
+        h5_save_dict["model_arr"] = model_arr
 
     return cube_split
