@@ -117,6 +117,9 @@ def healpix_snapshot_cube_generate(
         obs_out, beam_mask, hpx_radius, pyfhd_config, nside=nside
     )
     hpx_inds = hpx_cnv["inds"]
+    # must update nside here because if the healpix pixels are specified by a file,
+    # the nside must reflect the nside of that file.
+    nside = hpx_cnv["nside"]
 
     if len(pyfhd_config["ps_tile_flag_list"]) > 0:
         vis_weights = vis_flag_tiles(
@@ -183,7 +186,8 @@ def healpix_snapshot_cube_generate(
             beam_squared_cube = np.zeros([n_freq_use, hpx_inds.size])
             weights_cube = np.zeros([n_freq_use, hpx_inds.size])
             variance_cube = np.zeros([n_freq_use, hpx_inds.size])
-            model_cube = np.zeros([n_freq_use, hpx_inds.size])
+            if vis_model_arr is not None:
+                model_cube = np.zeros([n_freq_use, hpx_inds.size])
             dirty_or_res_cube = np.zeros([n_freq_use, hpx_inds.size])
 
             for freq_i in range(n_freq_use):
@@ -196,9 +200,10 @@ def healpix_snapshot_cube_generate(
                 variance_cube[freq_i, :] = healpix_cnv_apply(
                     split["variance_arr"][freq_i, :, :], hpx_cnv
                 )
-                model_cube[freq_i, :] = healpix_cnv_apply(
-                    split["model_arr"][freq_i, :, :], hpx_cnv
-                )
+                if vis_model_arr is not None:
+                    model_cube[freq_i, :] = healpix_cnv_apply(
+                        split["model_arr"][freq_i, :, :], hpx_cnv
+                    )
                 dirty_or_res_cube[freq_i, :] = healpix_cnv_apply(
                     split["residual_arr"][freq_i, :, :], hpx_cnv
                 )
@@ -210,8 +215,9 @@ def healpix_snapshot_cube_generate(
                 "beam_squared_cube": beam_squared_cube,
                 "weights_cube": weights_cube,
                 "variance_cube": variance_cube,
-                "model_cube": model_cube,
             }
+            if vis_model_arr is not None:
+                healpix_pol_dict["model_cube"] = model_cube
             if residual_flag:
                 healpix_pol_dict["res_cube"] = dirty_or_res_cube
             elif dirty_flag:
