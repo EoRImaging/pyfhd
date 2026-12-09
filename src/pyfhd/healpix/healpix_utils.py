@@ -1,5 +1,6 @@
 import logging
 import sys
+import warnings
 from pathlib import Path
 
 import h5py
@@ -167,7 +168,15 @@ def healpix_cnv_generate(
         hpx_inds = load(pyfhd_config["healpix_inds"], ret_attrs=True)
         if isinstance(hpx_inds, dict):
             if "nside" in hpx_inds:
-                nside = hpx_inds["nside"]
+                file_nside = hpx_inds["nside"]
+                if nside is not None and file_nside != nside:
+                    warnings.warn(
+                        "The nside passed into `healpix_cnv_generate` does not "
+                        "match the nside for the requested healpix pixel file "
+                        f"{pyfhd_config['healpix_inds']}. Updating the nside to "
+                        "match the file."
+                    )
+
             hpx_inds = hpx_inds["hpx_inds"]
     if nside is None:
         pix_sky = (

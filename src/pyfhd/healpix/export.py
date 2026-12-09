@@ -117,6 +117,9 @@ def healpix_snapshot_cube_generate(
         obs_out, beam_mask, hpx_radius, pyfhd_config, nside=nside
     )
     hpx_inds = hpx_cnv["inds"]
+    # must update nside here because if the healpix pixels are specified by a file,
+    # the nside must reflect the nside of that file.
+    nside = hpx_cnv["nside"]
 
     if len(pyfhd_config["ps_tile_flag_list"]) > 0:
         vis_weights = vis_flag_tiles(
