@@ -51,9 +51,19 @@ jobs:
         if: steps.cache-test-data.outputs.cache-hit != 'true'
         run: |
           curl https://zenodo.org/records/15687722/files/pyfhd_test_data.zip?download=1 -o src/pyfhd/resources/test_data/pyfhd_test_data.zip
+
       - name: Unzip the test data
+        id: unzip
+        continue-on-error: true
         run: |
           unzip src/pyfhd/resources/test_data/pyfhd_test_data.zip -d src/pyfhd/resources/test_data
+
+      # the unzip can fail on windows if unzip is not installed. In that case,
+      # use tar instead.
+      - name: Unzip the test data using tar
+        if: steps.unzip.outcome == 'failure'
+        run: |
+          tar -xf src/pyfhd/resources/test_data/pyfhd_test_data.zip -C src/pyfhd/resources/test_data
 
       - name: Run tests
         run: |
